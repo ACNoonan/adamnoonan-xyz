@@ -4,9 +4,9 @@ draft: true
 
 ## Transcription is solved.. or is it?
 
-Using local speech-to-text (STT) models has totally changed how I work. I'm a pretty fast typer, but I can easily speak 3x as fast, which lets me say exactly what I want, or don't want, when working with AI.
+Local speech-to-text (STT) models have totally changed how I work. Typing is fast, but speaking is easily 3x faster, and that makes it much easier to spell out exactly what's wanted, or not wanted, when working with AI.
 
-(I currently use [Hex by Anomaly](https://github.com/anomalyco/hex): a fantastic open-source harness that runs locally on your device.)
+(My current setup is [Hex by Anomaly](https://github.com/anomalyco/hex): a fantastic open-source harness that runs locally on your device.)
 
 These local models have gotten so good that it can feel like transcription is basically solved, right?
 
@@ -14,13 +14,13 @@ Not quite. The jump in quality over the last year has been insane, but a daily d
 
 (When that time comes, check out [my Claude Code plugin for self-improving Hex](https://github.com/ACNoonan/hex-upsert).)
 
-So I got curious: can any of these models reliably transcribe rap? Especially the fastest rappers out there? Eminem's third verse on "Godzilla" runs at 10.6 syllables per second. I gave it to 17 speech models, free local ones and paid APIs. One got it nearly word for word.
+Which raises a question: can any of these models reliably transcribe rap? Especially the fastest rappers out there? Eminem's third verse on "Godzilla" runs at 10.6 syllables per second. 17 speech models tried it, free local ones and paid APIs. One got it nearly word for word.
 
-A note before the numbers: this benchmark doesn't tell you how a model handles normal speech, with no chorus and no 808s. It doesn't feel totally irrelevant either. The models that did best here are also the ones that feel best to me in daily use, which is anecdotal, but I believe it.
+A note before the numbers: this benchmark doesn't tell you how a model handles normal speech, with no chorus and no 808s. It doesn't feel totally irrelevant either. The models that did best here are also the ones that feel best in daily use, which is anecdotal but hard to ignore.
 
 ## The boss fights
 
-I started with six famous clips and lined them up like levels in a game, slow to fast. "Lose Yourself" and "The Way I Am" sit at a comfortable 5.5 syllables per second. Then come "Speedom" (9.0), the fast part of "Rap God" (9.6), "Worldwide Choppers" (10.0) and the final boss, "Godzilla" verse 3 (10.6).
+First up: six famous clips, lined up like levels in a game, slow to fast. "Lose Yourself" and "The Way I Am" sit at a comfortable 5.5 syllables per second. Then come "Speedom" (9.0), the fast part of "Rap God" (9.6), "Worldwide Choppers" (10.0) and the final boss, "Godzilla" verse 3 (10.6).
 
 A model clears a level if it gets fewer than 25% of the words wrong.
 
@@ -32,7 +32,7 @@ ElevenLabs Scribe v2 is the only model that clears all six, and it gets "Godzill
 
 There's a catch. These songs are all over the internet, lyrics included, so a model might be reciting instead of listening.
 
-The fair test is music the models can't have heard. I collected 20 tracks released after mid-2025, after the open models were trained: JID, Joyner Lucas, Token, Tech N9ne, Doja Cat, GAWNE and more. Then I checked every lyric by ear at half speed, which took two days. It's the least glamorous part of this project, and it's the reason I trust the numbers below.
+The fair test is music the models can't have heard. So the benchmark adds 20 tracks released after mid-2025, after the open models were trained: JID, Joyner Lucas, Token, Tech N9ne, Doja Cat, GAWNE and more. Then I checked every lyric by ear at half speed, which took two days. It's the least glamorous part of this project, and it's the reason the numbers below can be trusted.
 
 ## The leaderboard
 
@@ -52,7 +52,7 @@ Some models didn't get words wrong. They just didn't write any.
 
 {{fig:gave-up}}
 
-Deepgram Nova-3 returned a blank page on about half the fresh tracks: a success status, no words, and a bill. I ran those again on Deepgram's own API and got the same thing. Gemini's and Google Chirp's transcription models did it too, though I only tested those through OpenRouter. OpenAI's gpt-4o-transcribe wrote the first line or two of five tracks and then stopped.
+Deepgram Nova-3 returned a blank page on about half the fresh tracks: a success status, no words, and a bill. Deepgram's own API did the same thing. Gemini's and Google Chirp's transcription models did it too, though only through OpenRouter, so their own APIs are untested. OpenAI's gpt-4o-transcribe wrote the first line or two of five tracks and then stopped.
 
 A wrong transcript at least shows you it's wrong. An empty one with a success code looks like silence.
 
@@ -62,13 +62,13 @@ A wrong transcript at least shows you it's wrong. An empty one with a success co
 
 {{fig:metric}}
 
-**Famous tracks weren't easier for most models.** Whisper large-v3 scores 19.7% on Eminem and friends, and 19.0% on tracks it can't have heard. I said otherwise in the first version of this post, and I was wrong. Scribe is the exception: 12% on the famous tracks, 17% on the fresh ones.
+**Famous tracks weren't easier for most models.** Whisper large-v3 scores 19.7% on Eminem and friends, and 19.0% on tracks it can't have heard. The first version of this post said otherwise, and it was wrong. Scribe is the exception: 12% on the famous tracks, 17% on the fresh ones.
 
 {{fig:famous-vs-fresh}}
 
 **Crowd-sourced lyrics are about 9% wrong,** mostly at the edges of a clip. Fixing them changed every score and nobody's rank.
 
-**I fine-tuned Whisper on 21 hours of rap. It didn't help.**
+**Fine-tuning Whisper on 21 hours of rap didn't help.**
 
 And here's every model on every fresh track, if you want to go looking for your favourite:
 
@@ -85,9 +85,9 @@ And here's every model on every fresh track, if you want to go looking for your 
 
 ## Think your model can do better?
 
-Everything is in the [BARS repo](https://github.com/ACNoonan/bars), which stands for Benchmark for ASR on Rap Songs. Run your model on the same clips and send a pull request, or just send me a folder of transcripts and I'll score it.
+Everything is in the [BARS repo](https://github.com/ACNoonan/bars), which stands for Benchmark for ASR on Rap Songs. Run your model on the same clips and send a pull request, or just send over a folder of transcripts to be scored.
 
-I'll keep adding new tracks, so nobody can memorise the test. Next up is a live demo: the track plays, and the captions try to keep up.
+New tracks will keep coming, so nobody can memorise the test. Next up is a live demo: the track plays, and the captions try to keep up.
 
 ## Sources
 
