@@ -15,8 +15,18 @@
   ],
   "redirects": [
     {
-      "source": "/blog/rap-god/:path*",
-      "destination": "/blog/bars/:path*",
+      "source": "/blog/rap-god",
+      "destination": "/blog/bars/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rap-god/",
+      "destination": "/blog/bars/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rap-god/:path+",
+      "destination": "/blog/bars/:path+",
       "permanent": true
     }
   ]
