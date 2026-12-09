@@ -1,0 +1,18 @@
+.rb-fig{--surface:#fcfcfb;--text:#0b0b0b;--text2:#52514e;--grid:#e6e5e0;
+ --local:#2a78d6;--hosted:#eb6834;--mute:#b9b8b2;--seq:#2a78d6;margin:1.2em 0 1.8em}
+.rb-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.rb-fig svg text{font-family:inherit;font-size:12px;fill:var(--text2)}
+.rb-fig svg text.v{fill:var(--text);font-variant-numeric:tabular-nums}
+.rb-fig svg text.n{fill:var(--text);font-size:13px}
+.rb-fig svg text.b{fill:var(--text);font-size:13px;font-weight:600}
+.rb-fig svg .grid{stroke:var(--grid);stroke-width:1}
+.rb-fig .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--text2);font-size:13px;margin:6px 0}
+.rb-fig .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rb-fig svg a.play{cursor:pointer}
+.rb-fig svg a.play rect{fill:none;stroke:var(--grid);stroke-width:1}
+.rb-fig svg a.play path{fill:var(--text)}
+.rb-fig svg a.play text{fill:var(--text);font-size:11px}
+.rb-fig svg a.play:hover rect,.rb-fig svg a.play:focus-visible rect,.rb-fig svg a.play.on rect{stroke:var(--text);fill:var(--grid)}
+.rb-fig .rb-player{margin-top:10px}
+.rb-fig .rb-player iframe{display:block;width:100%;max-width:480px;aspect-ratio:16/9;border:0;border-radius:6px}
+.rb-fig .rb-player p{font-size:13px;color:var(--text2);margin:6px 0 0}
