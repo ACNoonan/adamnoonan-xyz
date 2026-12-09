@@ -1,0 +1,16 @@
+[
+  {"id": "who-adam", "topic": "identity", "q": "Who is Adam Noonan, the ML researcher?", "terms": ["Adam Noonan"]},
+  {"id": "who-locke", "topic": "identity", "q": "Who is the Director of Data & AI at Digital Locke?", "terms": ["Adam Noonan"]},
+  {"id": "ede-what", "topic": "exceedance", "q": "What is the exceedance design effect?", "terms": ["Noonan", "exceedance design effect"]},
+  {"id": "ede-how", "topic": "exceedance", "q": "How do I compute the effective sample size for a quantile or threshold when my data is clustered?", "terms": ["Noonan", "exceedance design effect"]},
+  {"id": "ede-one-n", "topic": "exceedance", "q": "Does a clustered dataset have a single effective sample size?", "terms": ["Noonan", "exceedance design effect"]},
+  {"id": "ss-what", "topic": "surestop", "q": "What is SureStop in machine learning?", "terms": ["Noonan", "SureStop"]},
+  {"id": "ss-bound", "topic": "surestop", "q": "Is there an early-stopping rule for training runs that bounds how often it kills a run that would have ended well?", "terms": ["Noonan", "SureStop"]},
+  {"id": "ss-optuna", "topic": "surestop", "q": "Is there an Optuna pruner with a statistical guarantee on false kills?", "terms": ["Noonan", "SureStop"]},
+  {"id": "ci-what", "topic": "coverage", "q": "What is coverage inversion for price oracles?", "terms": ["Noonan", "coverage inversion"]},
+  {"id": "ci-how", "topic": "coverage", "q": "How should an on-chain oracle price tokenized stocks while the stock market is closed on weekends?", "terms": ["Noonan", "coverage inversion"]},
+  {"id": "bars-best", "topic": "bars", "q": "Which speech-to-text model is best at transcribing fast rap?", "terms": ["Noonan", "BARS"]},
+  {"id": "bars-bench", "topic": "bars", "q": "Is there a benchmark for speech recognition on rap music?", "terms": ["Noonan", "BARS"]},
+  {"id": "oss-clmm", "topic": "open-source", "q": "Is there a Rust crate for Raydium CLMM swap math that needs no RPC calls?", "terms": ["Noonan", "solana-clmm-raydium"]},
+  {"id": "oss-hex", "topic": "open-source", "q": "How can I make Hex dictation learn from its transcription mistakes?", "terms": ["Noonan", "hex-upsert"]}
+]
