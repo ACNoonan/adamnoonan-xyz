@@ -11,6 +11,12 @@ those two files and pushes to master, which deploys (Vercel builds every push).
 Markdown supported: `## heading`, paragraphs (blank line between), `- list`,
 `*italic*`, `**bold**`, `[text](url)`, and `---` for a rule. Anything else is
 passed through as plain text. Frontmatter holds `draft: true|false`.
+
+Two extras for posts:
+  <!-- ... -->     a note to yourself. Never rendered into the page.
+  {{fig:name}}     on a line of its own: inserts fig/<name>.html from the
+                   page's folder (a ready-made figure). The page should link
+                   fig/fig.css.
 """
 
 import html
@@ -45,8 +51,13 @@ def inline(text):
     return t
 
 
-def render(md):
+NOTE = re.compile(r"<!--.*?-->", re.S)
+FIG = re.compile(r"\{\{fig:([\w-]+)\}\}")
+
+
+def render(md, page_dir=None):
     out = []
+    md = NOTE.sub("", md)
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = [l.rstrip() for l in block.strip().splitlines()]
         if not lines:
@@ -56,7 +67,12 @@ def render(md):
             lines = lines[1:]
             if not lines:
                 continue
-        if lines == ["---"]:
+        fig = FIG.fullmatch(lines[0].strip()) if len(lines) == 1 else None
+        if fig:
+            src = page_dir / "fig" / f"{fig.group(1)}.html" if page_dir else None
+            out.append(" ".join(src.read_text().split()) if src and src.exists()
+                       else f"<p><em>[figure: {fig.group(1)}]</em></p>")
+        elif lines == ["---"]:
             out.append("<hr>")
         elif all(re.match(r"[-*] ", l) for l in lines):
             items = "".join(f"<li>{inline(l[2:].strip())}</li>" for l in lines)
@@ -116,7 +132,7 @@ def save(slug, body, draft):
     if not a or not b or b.start() < a.end():
         raise ValueError(f"{page} is missing the story:start / story:end markers")
     indent = a.group(1)
-    inner = "".join(f"{indent}{line}\n" for line in render(body))
+    inner = "".join(f"{indent}{line}\n" for line in render(body, d))
     s = s[:a.end()] + inner + s[b.start():]
     s = re.sub(r'(<p class="post-meta">.*?)(?:<span class="draft-badge">draft</span>)?(</p>)',
                lambda m: m.group(1) + (BADGE if draft else "") + m.group(2), s, count=1)
@@ -131,6 +147,8 @@ def run(cmd):
 
 def publish(slug, body, draft, message):
     files = [str(f.relative_to(ROOT)) for f in save(slug, body, draft)]
+    if (safe_dir(slug) / "fig").is_dir():
+        files.append(str((safe_dir(slug) / "fig").relative_to(ROOT)))
     log = []
     code, out = run(["git", "diff", "--quiet", "--", *files])
     if code == 0 and not run(["git", "ls-files", "--others", "--exclude-standard", "--", *files])[1]:
@@ -196,7 +214,8 @@ class Handler(SimpleHTTPRequestHandler):
         req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
         try:
             if u.path == "/_write/api/render":
-                self.send_json({"html": "\n".join(render(req["body"]))})
+                page_dir = safe_dir(req["slug"]) if req.get("slug") else None
+                self.send_json({"html": "\n".join(render(req["body"], page_dir))})
             elif u.path == "/_write/api/save":
                 save(req["slug"], req["body"], req["draft"])
                 self.send_json({"ok": True})

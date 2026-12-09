@@ -104,7 +104,7 @@ function setStatus() {
 function preview() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
-    const r = await api('render', {body: $('body').value});
+    const r = await api('render', {slug: $('slug').value, body: $('body').value});
     $('out').innerHTML = r.html || '';
   }, 150);
 }
@@ -122,6 +122,8 @@ async function load() {
   $('draft').checked = r.draft;
   $('ptitle').textContent = s.title;
   $('view').href = '/' + s.slug + '/';
+  let fc = document.getElementById('figcss') || document.head.appendChild(Object.assign(document.createElement('link'), {id: 'figcss', rel: 'stylesheet'}));
+  fc.href = '/' + s.slug + '/fig/fig.css';
   $('message').value = 'content: ' + s.title + ' in my own words';
   $('strip').innerHTML = s.images.map(i => `<img src="/${s.slug}/img/${i}" alt="">`).join('');
   setStatus(); preview();
