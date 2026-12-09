@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coverage inversion | Adam Noonan</title>
+    <meta name="description" content="Coverage inversion is an oracle design by Adam Noonan for pricing assets while their market is closed: you pick the coverage level, and the oracle returns the band that delivers it, with a receipt anyone can re-derive.">
+    <link rel="canonical" href="https://adamnoonan.xyz/research/coverage-inversion/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Adam Noonan">
+    <meta property="og:url" content="https://adamnoonan.xyz/research/coverage-inversion/">
+    <meta property="og:title" content="Coverage inversion | Adam Noonan">
+    <meta property="og:description" content="Coverage inversion is an oracle design by Adam Noonan for pricing assets while their market is closed: you pick the coverage level, and the oracle returns the band that delivers it, with a receipt anyone can re-derive.">
+    <meta property="og:image" content="https://adamnoonan.xyz/share/card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Adam Noonan: effective sample size, calibration and ML evaluation, beside a Seed of Life line drawing">
+    <meta property="og:video" content="https://adamnoonan.xyz/share/loop.mp4">
+    <meta property="og:video:secure_url" content="https://adamnoonan.xyz/share/loop.mp4">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="1200">
+    <meta property="og:video:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://adamnoonan.xyz/share/card.png">
+    <meta name="twitter:image:alt" content="Adam Noonan: effective sample size, calibration and ML evaluation, beside a Seed of Life line drawing">
+    <meta name="twitter:creator" content="@_adamnoonan">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/kit.js"></script>
+</head>
+<body>
+    <main class="page">
+        <div class="page__content">
+            <nav class="crumbs">
+                <a href="/">&larr; adamnoonan.xyz</a>
+                <a href="/research/">all research</a>
+            </nav>
+
+            <article class="post">
+                <h1 class="post-title">Coverage inversion</h1>
+                <p class="post-meta">Paper &middot; doi:10.5281/zenodo.22094768 &middot; August 25, 2026 &middot; summary updated December 9, 2026</p>
+                <p>Coverage inversion is a design for price oracles that must value an asset while its market is closed. The consumer picks a target coverage level &tau;, and the oracle returns the price band that delivers it, with a calibration receipt that a third party can reconstruct from public data. Adam Noonan described it in the 2026 paper <a href="https://doi.org/10.5281/zenodo.22094768" target="_blank" rel="noopener"><em>Coverage Inversion: Calibration-Transparent Fair-Value Oracles for Closed-Market Hours</em></a>.</p>
+                <h2>The problem</h2>
+                <p>Tokenized real-world assets trade continuously on public blockchains, but the venues that price their underlyings do not. For roughly two-thirds of wall-clock time, an on-chain protocol must value collateral against a market that is shut.</p>
+                <h2>The idea</h2>
+                <p>A conventional oracle publishes a point price plus a confidence figure. Coverage inversion turns that around. The coverage level becomes an input the consumer chooses, and every served band carries the receipt needed to check it. Because an earnings release has a publicly known date and session, the band widens ahead of it on a fixed rule.</p>
+                <h2>The evidence</h2>
+                <p>Two closed-market panels over the same ten US-listed tickers, 2014 to 2026: 5,996 weekend windows (Friday close to Monday open) and 22,624 overnight windows (close to next open).</p>
+                <ul><li>Held out by leave-one-symbol-out cross-validation at &tau; = 0.95, realised weekend coverage was 0.9497 &plusmn; 0.0128, with every fold passing the Kupiec test.</li><li>On a 40-cell grid of symbols and coverage levels, the design passed 40 of 40 Kupiec tests. The strongest practitioner baseline, GARCH-t, passed 31 of 40.</li><li>The same design, with only its gap selector changed, carried from weekends to overnight gaps.</li></ul>
+                <h2>Read and cite</h2>
+                <ul><li><a href="https://doi.org/10.5281/zenodo.22094768" target="_blank" rel="noopener">Paper, reference implementation and band archive on Zenodo</a></li><li>Noonan, A. (2026). Coverage Inversion: Calibration-Transparent Fair-Value Oracles for Closed-Market Hours. doi:10.5281/zenodo.22094768.</li></ul>
+            </article>
+        </div>
+    </main>
+</body>
+</html>
