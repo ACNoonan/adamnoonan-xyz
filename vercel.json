@@ -12,5 +12,12 @@
       "source": "/kit/:path(.*)",
       "destination": "https://us.i.posthog.com/:path"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/rap-god/:path*",
+      "destination": "/blog/bars/:path*",
+      "permanent": true
+    }
   ]
 }
